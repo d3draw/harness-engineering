@@ -91,7 +91,7 @@ After a run completes (task reaches Close):
 | Agent produces incomplete output | Check which required fields are missing. Retry the stage (up to 2 times). |
 | Agent produces wrong artifact type | Verify the agent's CLAUDE.md includes the correct output format. Fix and retry. |
 | Handoff Payload missing required fields | Do not transition. Fix the Handoff Payload or re-run the stage. |
-| Task Object state is inconsistent | Manually inspect and correct the JSON. Log the inconsistency. |
+| Task Object state is inconsistent | Inspect the JSON against [state-transition-table.md](state-transition-table.md) validation rules. **Safe to edit manually**: `current_status`, `retry_count`, `next_action`, `next_owner`, `open_questions`, `risks`. **Edit with caution**: `current_stage`, `assigned_agent` (must match the agent-stage mapping). **Never edit manually**: `task_id`, `handoff_history` (append-only), `review_status` (only set by Reviewer), `approval_status` (only set by Human). After manual correction, re-run the validation rules before resuming the workflow. |
 | Reviewer rejects after 2 revision cycles | Escalate to human. Human decides: provide additional guidance for revision, or accept with noted limitations. |
 | Human rejects at approval | Route to Revision with human feedback. If human rejects twice, discuss scope or constraints with user. |
 

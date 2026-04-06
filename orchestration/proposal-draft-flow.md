@@ -184,6 +184,7 @@ No stage may transition without a complete Handoff Payload. Incomplete handoffs 
 - On retry: `retry_count` increments, `current_status` resets to `in_progress`, same agent re-executes.
 - `retry_count` resets to 0 on any stage transition.
 - The third failure triggers rollback.
+- **Responsibility**: In coordinator-driven mode (Mode 2), the orchestration layer increments `retry_count` automatically. In manual mode (Mode 1), the operator increments `retry_count` in the Task Object JSON before re-running the agent. The agent itself never modifies `retry_count` — this is always an orchestration concern.
 
 ## Rollback Rules
 
@@ -199,7 +200,7 @@ No stage may transition without a complete Handoff Payload. Incomplete handoffs 
 - `current_status` set to `escalated`.
 - Workflow pauses.
 - Human options: resume (retry current stage), rollback (to a specific earlier stage), abort (close as failed).
-- Also triggered when Revision loop exceeds 2 cycles without acceptance.
+- Also triggered when the Revision loop exceeds 2 cycles without acceptance. A revision cycle = one Review → Revision pair. The orchestration counts the number of Handoff Payloads with `stage_to: Revision` (from Reviewer to Writer). When this count reaches 2 and the Reviewer still produces `revision_required`, the orchestration escalates instead of routing to the Writer.
 
 ## Approval Rules
 

@@ -123,13 +123,51 @@ Sample outputs from each agent at each stage of the `proposal-draft` scenario, u
 }
 ```
 
+## Handoff: Research → Writer
+
+```json
+{
+  "from_agent": "Research",
+  "to_agent": "Writer",
+  "task_id": "task_01HX9G3K7M2N4P5Q6R7S8T9U0V",
+  "stage_from": "Research Execution",
+  "stage_to": "Draft Writing",
+  "summary": "Research complete. Token bucket recommended. HTTP 429 + RateLimit-* headers documented. Client retry: exponential backoff with jitter.",
+  "artifacts_produced": [
+    "state/tasks/task_01HX9G3K7M2N4P5Q6R7S8T9U0V_research-planning_plan_v1.json",
+    "state/tasks/task_01HX9G3K7M2N4P5Q6R7S8T9U0V_research-execution_findings_v1.json"
+  ],
+  "open_questions": [],
+  "risks": ["Per-endpoint configuration detail may push draft beyond 4000-word limit"],
+  "action_required": "Draft the rate limiting specification. Cover all scope items. Use research findings as source material.",
+  "success_condition": "Draft covers algorithm, configuration, error responses, retry guidance. 2000-4000 words.",
+  "escalation_note": null,
+  "timestamp": "2026-04-07T10:42:00Z"
+}
+```
+
 ## Stage 5: Draft Writing (Writer Agent)
 
-**Draft artifact**: `task_01HX..._draft-writing_draft_v1.md` — A 3100-word specification document with sections: Overview, Algorithm Selection, Configuration Parameters, Error Responses, Client Retry Guidance, Appendix: Algorithm Comparison.
+**Draft artifact**: `task_01HX..._draft-writing_draft_v1.md` — 3100-word specification.
+
+**Section outline with completion_criteria mapping:**
+
+| Section | Completion Criterion Addressed |
+|---|---|
+| 1. Overview | (context) |
+| 2. Algorithm Selection: Token Bucket | "Algorithm selected with comparison rationale" |
+| 3. Configuration Parameters | "Per-client and per-endpoint configuration documented" |
+| 4. Error Responses (HTTP 429) | "HTTP 429 response format specified with headers" |
+| 5. Client Retry Guidance | "Client retry guidance with backoff strategy" |
+| 6. Appendix: Algorithm Comparison | Supports section 2 rationale |
+
+**Constraint check:** 3100 words (within 2000-4000). ✓
+
+**Handoff** to Reviewer at `2026-04-07T11:45:00Z`.
 
 ## Stage 6: Review (Reviewer Agent)
 
-**Review Result** (`task_01HX..._review_result_v1.json`):
+**Review Result** (`task_01HX..._review_v1.json`):
 
 ```json
 {
@@ -159,7 +197,44 @@ Sample outputs from each agent at each stage of the `proposal-draft` scenario, u
 
 ## Stage 7: Revision (Writer Agent)
 
-**Revised draft**: `task_01HX..._draft-writing_draft_v2.md` — Updated with Retry-After subsection and standardized terminology. Word count: 3350.
+**Revised draft**: `task_01HX..._draft-writing_draft_v2.md` — Word count: 3350.
+
+**Changes applied per revision_instructions:**
+
+| Instruction | Action Taken |
+|---|---|
+| "Add Retry-After header handling to Client Retry Guidance" | Added subsection 5.2: "Respecting Retry-After Headers" — covers when to use header value vs. calculated backoff, interaction between the two, fallback when header is absent |
+| "Standardize terminology to 'request rate'" | Replaced 7 instances of standalone "rate" and 3 instances of "throughput" with "request rate" across sections 2 and 6 |
+
+**No additional changes made** (revision scope limited to instructions).
+
+**Handoff** to Reviewer for re-review at `2026-04-07T13:30:00Z`.
+
+## Stage 6 (re-review): Reviewer Agent
+
+**Review Result** (`task_01HX..._review_v2.json`):
+
+```json
+{
+  "task_id": "task_01HX9G3K7M2N4P5Q6R7S8T9U0V",
+  "reviewer_agent": "Reviewer",
+  "stage": "Review",
+  "verdict": "accepted",
+  "findings": [
+    {
+      "category": "completeness",
+      "severity": "minor",
+      "description": "All completion criteria now addressed. Retry-After handling section is thorough.",
+      "recommendation": "Optional: add a brief glossary of rate limiting terms."
+    }
+  ],
+  "revision_instructions": null,
+  "re_review_required": false,
+  "timestamp": "2026-04-07T14:15:00Z"
+}
+```
+
+`review_status → accepted`. Handoff to Executor at `2026-04-07T14:20:00Z`.
 
 ## Stage 8: Finalization (Executor Agent)
 

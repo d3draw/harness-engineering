@@ -39,7 +39,7 @@ These are independent tracking fields. They measure different evaluations by dif
 
 | Field | Who Sets It | When | Values |
 |---|---|---|---|
-| review_status | Reviewer agent | During Review stage | not_started, in_review, revision_required, accepted, rejected |
+| review_status | Reviewer agent | During Review stage | not_started, in_review, revision_required, accepted |
 | approval_status | Human | During Human Approval stage | not_started, pending_approval, approved, rejected |
 
 A task can have `review_status: accepted` and `approval_status: rejected`. This means the Reviewer found the draft acceptable, but the human did not approve the final output. These are not contradictory — they reflect different evaluation criteria.

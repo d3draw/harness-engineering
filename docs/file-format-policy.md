@@ -47,8 +47,8 @@ task_01HX..._research-planning_plan_v1.json
 task_01HX..._research-execution_findings_v1.json
 task_01HX..._draft-writing_draft_v1.md
 task_01HX..._draft-writing_draft_v2.md
-task_01HX..._review_result_v1.json
-task_01HX..._final_package_v1.json
+task_01HX..._review_v1.json
+task_01HX..._final.json
 ```
 
 ## Versioning Policy

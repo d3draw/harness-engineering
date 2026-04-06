@@ -60,6 +60,8 @@ The coordinator uses `current_stage` and `current_status` to determine the next 
 
 ## Task Object Update Plan
 
+**Concurrency constraint**: The MVP assumes strictly serial execution — one agent session active at a time. Only one session reads or writes the Task Object at any given moment. No locking mechanism is required for serial execution. If future versions introduce parallel stages, a file-level lock or versioned write (read version → write only if version matches) must be added to prevent conflicting updates.
+
 Each agent session follows this read-write pattern:
 
 **On session start:**

@@ -9,7 +9,7 @@ The final output of a `proposal-draft` run is a Final Package assembled by the E
   "task_id": "task_01HX9G3K7M2N4P5Q6R7S8T9U0V",
   "scenario_type": "proposal-draft",
   "title": "API Rate Limiting Specification",
-  "deliverable": "state/final-packages/task_01HX9G3K7M2N4P5Q6R7S8T9U0V_final_spec_v2.md",
+  "deliverable": "state/tasks/task_01HX9G3K7M2N4P5Q6R7S8T9U0V_draft-writing_draft_v2.md",
   "artifacts": [
     "state/tasks/task_01HX9G3K7M2N4P5Q6R7S8T9U0V_decomposition_scope_v1.json",
     "state/tasks/task_01HX9G3K7M2N4P5Q6R7S8T9U0V_research-planning_plan_v1.json",

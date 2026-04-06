@@ -76,3 +76,25 @@ Template for defining an orchestration flow for a Harness Engineering scenario.
 ## Observability Notes
 
 {What fields in the Task Object provide visibility into execution state. What should be checked at each transition.}
+
+---
+
+## Usage Guide
+
+When creating a new orchestration flow from this template:
+
+1. **Copy this file** to `orchestration/{scenario-name}-flow.md`.
+2. **Fill in all placeholders** — every `{...}` must be replaced with a concrete value.
+3. **Reference `proposal-draft-flow.md`** as a working example of a completed flow.
+4. **Validate against the checklist below** before declaring the flow ready.
+
+### Completion Checklist
+
+- [ ] Every stage has entry condition, execution steps, exit condition, artifacts, and handoff target.
+- [ ] Retry rules specify: max retries, what happens on retry, when retry_count resets, what triggers rollback.
+- [ ] Rollback rules specify: target stage, context carried, retry_count behavior.
+- [ ] Human escalation rules specify: trigger, effect on workflow, human options (resume/rollback/abort).
+- [ ] Approval rules specify: who reviews (agent), who approves (human), what fields they set, and that these are separate stages.
+- [ ] Failure modes table covers at least: input failure, agent failure, handoff failure, review failure, approval failure.
+- [ ] The flow is consistent with [state-transition-table.md](../docs/state-transition-table.md) — no invalid state combinations.
+- [ ] All agents referenced exist in `agents/` and all skills referenced exist in `skills/`.

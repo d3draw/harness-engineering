@@ -30,12 +30,15 @@ Codex is a tool, not an orchestrator. It runs a defined task and returns a resul
 
 ### Research Execution via Codex
 
+**Input package construction:** The coordinator reads the research plan artifact from disk and inlines its content into the input package. Codex receives the full JSON object, not a file path — Codex has no access to the workspace filesystem.
+
 **Input package:**
 ```json
 {
   "task_id": "task_01HX...",
   "stage": "Research Execution",
   "research_plan": {
+    "_note": "Inlined from state/tasks/{task_id}_research-planning_plan_v1.json by the coordinator",
     "questions": ["What are the tradeoffs between token bucket and sliding window?", "What HTTP headers are standard for rate limiting?"],
     "source_types": ["technical documentation", "RFC specifications", "industry blog posts"],
     "evaluation_criteria": "Relevance to public API rate limiting, recency (last 3 years), technical depth"

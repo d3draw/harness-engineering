@@ -23,7 +23,7 @@ See also: [data-model.md](data-model.md) for related structures (Handoff Payload
 | `retry_count` | integer | Number of retry attempts in the current stage. Resets to 0 on stage transition. Max 2. | `0`, `1`, `2` |
 | `latest_artifact` | string | File path or reference to the most recent artifact produced. Uses naming convention from [file-format-policy.md](file-format-policy.md). | File path string or null. |
 | `handoff_history` | list[object] | Ordered list of handoff records. Each entry is a Handoff Payload (see [data-model.md](data-model.md)). | List of Handoff Payload objects. |
-| `review_status` | string | Tracks the review cycle state, independent of `current_status`. | `not_started`, `in_review`, `revision_required`, `accepted`, `rejected` |
+| `review_status` | string | Tracks the review cycle state, independent of `current_status`. Reviewer produces `accepted` or `revision_required` only. Escalation for unsalvageable drafts uses `current_status: escalated`, not review_status. | `not_started`, `in_review`, `revision_required`, `accepted` |
 | `approval_status` | string | Tracks human approval state during the Human Approval stage. | `not_started`, `pending_approval`, `approved`, `rejected` |
 | `open_questions` | list[string] | Unresolved questions that may block progress or affect quality. Any agent can append. | List of free text strings. |
 | `risks` | list[string] | Identified risks to task success. Any agent can append. | List of free text strings. |

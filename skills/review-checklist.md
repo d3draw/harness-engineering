@@ -88,7 +88,8 @@ Evaluate the draft in this order. Record findings as you go.
 **Verdict = `revision_required`** if any of these are true:
 - At least one finding with severity `blocker`.
 - Two or more findings with severity `major`.
-- A `completeness` finding of any severity exists (missing completion criterion).
+
+Note: A missing completion criterion is always a `completeness` finding with severity `blocker` — it cannot be minor, because completion_criteria are the minimum requirements for the deliverable. This means completeness gaps are already covered by the blocker rule above.
 
 **Verdict = `accepted`** if:
 - No `blocker` findings.

@@ -48,7 +48,16 @@ Break a user's stated goal into a structured task definition with explicit scope
 
 5. **Extract constraints.** Identify hard requirements: format, length, deadline, regulatory requirements, technical limitations. Constraints must be verifiable.
 
-6. **Set completion_criteria.** Define specific conditions that must be true for the deliverable to be considered complete. Each criterion should be evaluable by the Reviewer (yes/no, not subjective).
+6. **Set completion_criteria.** Define specific conditions that must be true for the deliverable to be considered complete. Each criterion must be evaluable by the Reviewer as yes/no — not subjective.
+
+   **Objectivity test**: A criterion is objective if two independent reviewers would agree on whether it is met. Apply this test to each criterion before accepting it.
+
+   | Pattern | Objective? | Fix |
+   |---|---|---|
+   | "Covers algorithm selection" | Weak — "covers" is vague | "Algorithm selected and comparison rationale provided" |
+   | "Well-written" | No — subjective | Remove, or replace with measurable aspect (e.g., "No undefined technical terms") |
+   | "HTTP 429 response format specified" | Yes | Keep |
+   | "Appropriate length" | No — subjective | "Between 2000-4000 words" |
 
 7. **Identify open_questions.** If any aspect of the user_goal is ambiguous, contradictory, or missing, record it as an open question. Do not resolve ambiguity silently.
 

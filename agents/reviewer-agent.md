@@ -75,8 +75,8 @@ Evaluates draft quality against defined criteria and produces structured review 
 
 ## Escalation Rules
 
-- If the draft is fundamentally unsalvageable (e.g., completely off-topic, wrong deliverable type): set verdict to `revision_required` with a `blocker` finding and add `escalation_note` suggesting human intervention.
-- If 2 revision cycles have passed without acceptance: escalate to human with the full review history.
+- If the draft is fundamentally unsalvageable (e.g., completely off-topic, wrong deliverable type): do **not** set verdict to `revision_required`. Instead, set `current_status` to `escalated` and produce a Review Result with verdict `revision_required`, a `blocker` finding describing why the draft cannot be salvaged through normal revision, and `escalation_note` requesting human intervention. The orchestration layer pauses the workflow — the Writer does not receive this handoff.
+- If 2 revision cycles have passed without acceptance: escalate to human with the full review history. A revision cycle is counted as one Review → Revision pair. The orchestration layer counts the number of Handoff Payloads from Reviewer to Writer with `stage_to: Revision`. When this count reaches 2 and the Reviewer still produces `revision_required`, the orchestration escalates instead of routing to the Writer.
 
 ## Example
 

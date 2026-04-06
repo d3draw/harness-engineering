@@ -76,7 +76,7 @@ Generate a structured draft deliverable from defined scope, research findings, a
 
 ## Decision Rules
 
-- If research findings are insufficient for a scope item: write what can be supported, note the gap in `open_questions`.
+- If research findings are insufficient for a scope item: check severity. If the scope item maps to a `completion_criteria` entry and no evidence exists at all, set `current_status` to `blocked` and escalate — a draft without evidence for a required criterion will be rejected at Review. If partial evidence exists, write what can be supported and note the gap in `open_questions`.
 - If constraints conflict (e.g., scope requires more content than word limit allows): prioritize completion_criteria items by their order, document the tradeoff in `open_questions`.
 - If deliverable_type is unfamiliar: use a standard structure (introduction, body sections, conclusion).
 - During revision: only change what the revision_instructions specify. Do not "improve" other sections.

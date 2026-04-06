@@ -97,4 +97,4 @@ The Reviewer must answer these for every draft:
 | Human rejection triggered revision | Yes |
 | Scope or constraints changed during revision | Yes |
 
-**Revision loop limit**: Max 2 revision cycles (Review → Revision → Review → Revision → Review). If the draft is not accepted after 2 revision cycles, escalate to human with the full review history.
+**Revision loop limit**: Max 2 revision cycles. One cycle = one Review → Revision pair. After 2 cycles (Review → Revision → Review → Revision → Review), if the Reviewer still produces `revision_required`, the orchestration escalates to human instead of routing to the Writer. Counting method: the orchestration counts Handoff Payloads with `stage_to: Revision` (from Reviewer to Writer). When this count reaches 2, escalation triggers on the next `revision_required` verdict.
