@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness-engineering/schemas/handoff-payload.schema.json",
+  "title": "Handoff Payload",
+  "description": "Data structure passed between agents at stage transitions. Every stage transition must produce a Handoff Payload.",
+  "type": "object",
+  "required": [
+    "from_agent",
+    "to_agent",
+    "task_id",
+    "stage_from",
+    "stage_to",
+    "summary",
+    "artifacts_produced",
+    "open_questions",
+    "risks",
+    "action_required",
+    "success_condition",
+    "timestamp"
+  ],
+  "properties": {
+    "from_agent": {
+      "type": "string",
+      "enum": ["PM", "Research", "Writer", "Reviewer", "Executor"],
+      "description": "Agent producing the handoff."
+    },
+    "to_agent": {
+      "type": "string",
+      "enum": ["PM", "Research", "Writer", "Reviewer", "Executor", "Human"],
+      "description": "Agent receiving the handoff."
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "Task this handoff belongs to."
+    },
+    "stage_from": {
+      "type": "string",
+      "enum": [
+        "Intake", "Decomposition", "Research Planning", "Research Execution",
+        "Draft Writing", "Review", "Revision", "Finalization", "Human Approval", "Close"
+      ],
+      "description": "Stage being exited."
+    },
+    "stage_to": {
+      "type": "string",
+      "enum": [
+        "Intake", "Decomposition", "Research Planning", "Research Execution",
+        "Draft Writing", "Review", "Revision", "Finalization", "Human Approval", "Close"
+      ],
+      "description": "Stage being entered."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What was done in the completed stage. Focus on outcomes."
+    },
+    "artifacts_produced": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths to artifacts created. Empty list if none."
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unresolved questions for the next agent. Empty list if none."
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Risks identified during the completed stage. Empty list if none."
+    },
+    "action_required": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Specific action the next agent must take."
+    },
+    "success_condition": {
+      "type": "string",
+      "minLength": 1,
+      "description": "How the next agent knows it succeeded."
+    },
+    "escalation_note": {
+      "type": ["string", "null"],
+      "description": "Failure context for rollback or escalation handoffs. Null for normal transitions."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the handoff was produced. ISO 8601."
+    }
+  },
+  "additionalProperties": false
+}

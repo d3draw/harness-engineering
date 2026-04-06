@@ -67,59 +67,68 @@ next_owner, completion_criteria
 
 ```
 harness-engineering/
-├── README.md
-├── docs/
-│   ├── overview.md                  # What, why, scope, non-goals
-│   ├── architecture.md              # 3-layer architecture, data flow, failure handling
-│   ├── execution-flow.md            # 10-stage execution model, retry/rollback, approval
-│   ├── expansion-guide.md           # Adding scenarios, agents, skills; anti-patterns
-│   ├── task-object.md               # Task Object field reference and status guide
-│   ├── data-model.md                # Task Object, Handoff Payload, Review Result, Final Package
-│   ├── state-transition-table.md    # Stage/status transitions, retry, rollback, escalation
-│   ├── implementation-plan.md       # MVP implementation sequence and guardrails
-│   ├── mvp-scope.md                 # In-scope, out-of-scope, exit criteria
-│   ├── acceptance-criteria.md       # Structural, content, workflow, operational criteria
-│   ├── runtime-mapping.md           # Agent/Skill/Orchestration to runtime mapping
-│   ├── openclaw-orchestration-plan.md  # OpenClaw as workflow coordinator
-│   ├── codex-integration-notes.md   # Codex role, constraints, fallback strategy
-│   ├── file-format-policy.md        # Markdown/JSON/YAML policy, naming, storage layout
-│   ├── scaffold-runbook.md          # Pre-run checklist, execution modes, validation
-│   └── review-playbook.md           # Review principles, decision categories, re-review
-├── agents/
-│   ├── pm-agent.md                  # Decomposition and scoping
-│   ├── research-agent.md            # Evidence and structured findings
-│   ├── writer-agent.md              # Draft generation
-│   ├── reviewer-agent.md            # Judgment and revision requirements
-│   └── executor-agent.md            # Final packaging and status closure
-├── skills/
-│   ├── request-decomposition.md     # Break user goal into scoped tasks
-│   ├── research-planning.md         # Define research questions and sources
-│   ├── draft-writing.md             # Generate structured draft
-│   ├── review-checklist.md          # Evaluate draft against criteria
-│   └── handoff-format.md            # Package stage output for next agent
-├── orchestration/
-│   ├── orchestration-template.md    # Generic orchestration flow template
-│   └── proposal-draft-flow.md       # proposal-draft scenario orchestration
-├── templates/
-│   ├── agent-template.md            # Agent definition template
-│   ├── skill-template.md            # Skill definition template
-│   ├── handoff-template.md          # Handoff payload template
-│   └── document-template.md         # Document output template
-├── scenarios/
-│   └── proposal-draft/
-│       ├── scenario.md              # Pilot scenario definition
-│       ├── input-example.md         # Sample initial request
-│       ├── intermediate-output.md   # Sample outputs per stage
-│       └── final-output.md          # Final package structure
-├── examples/
-│   └── proposal-draft-example.md    # End-to-end walkthrough
-├── state/
-│   ├── tasks/                       # Task Object JSON files
-│   ├── handoffs/                    # Handoff Payload JSON files
-│   ├── reviews/                     # Review Result JSON files
-│   └── final-packages/             # Final Package JSON files
-└── artifacts/                       # Working artifacts during execution
-```
+|-- README.md
+|-- docs/
+|   |-- overview.md                  # What, why, scope, non-goals
+|   |-- architecture.md              # 3-layer architecture, data flow, failure handling
+|   |-- execution-flow.md            # 10-stage execution model, retry/rollback, approval
+|   |-- expansion-guide.md           # Adding scenarios, agents, skills; anti-patterns
+|   |-- task-object.md               # Task Object field reference and status guide
+|   |-- data-model.md                # Task Object, Handoff Payload, Review Result, Final Package
+|   |-- state-transition-table.md    # Stage/status transitions, retry, rollback, escalation
+|   |-- implementation-plan.md       # MVP implementation sequence and guardrails
+|   |-- mvp-scope.md                 # In-scope, out-of-scope, exit criteria
+|   |-- acceptance-criteria.md       # Structural, content, workflow, operational criteria
+|   |-- runtime-mapping.md           # Agent/Skill/Orchestration to runtime mapping
+|   |-- openclaw-orchestration-plan.md  # OpenClaw as workflow coordinator
+|   |-- codex-integration-notes.md   # Codex role, constraints, fallback strategy
+|   |-- file-format-policy.md        # Markdown/JSON/YAML policy, naming, storage layout
+|   |-- scaffold-runbook.md          # Pre-run checklist, execution modes, validation
+|   +-- review-playbook.md           # Review principles, decision categories, re-review
+|-- agents/
+|   |-- pm-agent.md                  # Decomposition and scoping
+|   |-- research-agent.md            # Evidence and structured findings
+|   |-- writer-agent.md              # Draft generation
+|   |-- reviewer-agent.md            # Judgment and revision requirements
+|   +-- executor-agent.md            # Final packaging and status closure
+|-- skills/
+|   |-- request-decomposition.md     # Break user goal into scoped tasks
+|   |-- research-planning.md         # Define research questions and sources
+|   |-- draft-writing.md             # Generate structured draft
+|   |-- review-checklist.md          # Evaluate draft against criteria
+|   +-- handoff-format.md            # Package stage output for next agent
+|-- orchestration/
+|   |-- orchestration-template.md    # Generic orchestration flow template
+|   +-- proposal-draft-flow.md       # proposal-draft scenario orchestration
+|-- templates/
+|   |-- agent-template.md            # Agent definition template
+|   |-- skill-template.md            # Skill definition template
+|   |-- handoff-template.md          # Handoff payload template
+|   +-- document-template.md         # Document output template
+|-- scenarios/
+|   |-- proposal-draft/              # Pilot scenario (normal path)
+|   +-- proposal-draft-failure/      # Pilot scenario (failure/rollback path)
+|-- examples/
+|   +-- proposal-draft-example.md    # End-to-end walkthrough
+|-- schemas/
+|   |-- task-object.schema.json      # Task Object JSON Schema
+|   |-- handoff-payload.schema.json  # Handoff Payload JSON Schema
+|   |-- review-result.schema.json    # Review Result JSON Schema
+|   +-- final-package.schema.json    # Final Package JSON Schema
+|-- runtime/
+|   +-- sessions/                    # CLAUDE.md files for OpenClaw agent sessions
+|       |-- coordinator/CLAUDE.md    # Workflow coordinator
+|       |-- pm/CLAUDE.md             # PM Agent session
+|       |-- research/CLAUDE.md       # Research Agent session
+|       |-- writer/CLAUDE.md         # Writer Agent session
+|       |-- reviewer/CLAUDE.md       # Reviewer Agent session
+|       +-- executor/CLAUDE.md       # Executor Agent session
+|-- state/
+|   |-- tasks/                       # Task Object JSON files
+|   |-- handoffs/                    # Handoff Payload JSON files
+|   |-- reviews/                     # Review Result JSON files
+|   +-- final-packages/              # Final Package JSON files
++-- artifacts/                       # Working artifacts during execution
 
 ## Pilot Scenario: proposal-draft
 
@@ -153,3 +162,6 @@ The initial validation scenario is `proposal-draft` -- a structured workflow for
 - [MVP Scope](docs/mvp-scope.md) -- what is and is not in scope for the initial build
 - [Implementation Plan](docs/implementation-plan.md) -- build sequence and guardrails
 - [Expansion Guide](docs/expansion-guide.md) -- adding scenarios, agents, skills; anti-patterns
+- [JSON Schemas](schemas/) -- machine-validatable schemas for Task Object, Handoff, Review Result, Final Package
+- [Runtime Sessions](runtime/sessions/) -- CLAUDE.md files for OpenClaw agent sessions
+- [Failure Scenario](scenarios/proposal-draft-failure/scenario.md) -- retry, rollback, and escalation walkthrough

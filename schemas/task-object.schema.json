@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness-engineering/schemas/task-object.schema.json",
+  "title": "Task Object",
+  "description": "Central shared state for a Harness Engineering workflow run. All agents read from and write to this object.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "scenario_type",
+    "title",
+    "user_goal",
+    "deliverable_type",
+    "priority",
+    "current_stage",
+    "current_status",
+    "assigned_agent",
+    "retry_count",
+    "handoff_history",
+    "review_status",
+    "approval_status",
+    "open_questions",
+    "risks",
+    "next_owner",
+    "completion_criteria"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "Unique identifier. Format: task_{ulid}."
+    },
+    "scenario_type": {
+      "type": "string",
+      "description": "Workflow type. Determines stage sequence and agent behaviors.",
+      "examples": ["proposal-draft"]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Human-readable short title."
+    },
+    "user_goal": {
+      "type": "string",
+      "description": "The user's stated objective, preserved verbatim from intake."
+    },
+    "deliverable_type": {
+      "type": "string",
+      "description": "Expected output type.",
+      "examples": ["document", "report", "specification", "analysis"]
+    },
+    "scope": {
+      "type": ["string", "null"],
+      "description": "What this task covers. Set during Decomposition."
+    },
+    "out_of_scope": {
+      "type": ["string", "null"],
+      "description": "What this task explicitly excludes. Set during Decomposition."
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Hard constraints: deadlines, format, length, regulatory."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "description": "Task priority level."
+    },
+    "current_stage": {
+      "type": "string",
+      "enum": [
+        "Intake",
+        "Decomposition",
+        "Research Planning",
+        "Research Execution",
+        "Draft Writing",
+        "Review",
+        "Revision",
+        "Finalization",
+        "Human Approval",
+        "Close"
+      ],
+      "description": "The workflow stage the task is currently in."
+    },
+    "current_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "blocked",
+        "needs_review",
+        "needs_revision",
+        "approved",
+        "rejected",
+        "escalated",
+        "closed"
+      ],
+      "description": "Status of work within the current stage."
+    },
+    "assigned_agent": {
+      "type": "string",
+      "enum": ["PM", "Research", "Writer", "Reviewer", "Executor"],
+      "description": "Agent currently responsible for the task."
+    },
+    "retry_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "Retry attempts in current stage. Resets to 0 on stage transition."
+    },
+    "latest_artifact": {
+      "type": ["string", "null"],
+      "description": "File path to the most recent artifact produced."
+    },
+    "handoff_history": {
+      "type": "array",
+      "items": { "$ref": "handoff-payload.schema.json" },
+      "description": "Ordered list of handoff records."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["not_started", "in_review", "revision_required", "accepted"],
+      "description": "Review cycle state. Set by Reviewer agent only."
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["not_started", "pending_approval", "approved", "rejected"],
+      "description": "Human approval state. Set by Human only."
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unresolved questions. Any agent can append."
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Identified risks. Any agent can append."
+    },
+    "next_action": {
+      "type": ["string", "null"],
+      "description": "Specific next step to be taken."
+    },
+    "next_owner": {
+      "type": "string",
+      "enum": ["PM", "Research", "Writer", "Reviewer", "Executor", "Human"],
+      "description": "Who should act next."
+    },
+    "completion_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Conditions for task completion. Set during Decomposition."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "current_status": { "const": "blocked" } }
+      },
+      "then": {
+        "properties": {
+          "open_questions": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "current_status": { "const": "closed" } }
+      },
+      "then": {
+        "properties": {
+          "current_stage": { "const": "Close" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "approval_status": { "const": "approved" } }
+      },
+      "then": {
+        "properties": {
+          "review_status": { "const": "accepted" }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

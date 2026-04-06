@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness-engineering/schemas/final-package.schema.json",
+  "title": "Final Package",
+  "description": "Complete output assembled by the Executor agent during Finalization. Presented to the human at Human Approval.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "scenario_type",
+    "title",
+    "deliverable",
+    "artifacts",
+    "review_history",
+    "approval_status",
+    "metadata"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "Task this package belongs to."
+    },
+    "scenario_type": {
+      "type": "string",
+      "description": "Workflow type."
+    },
+    "title": {
+      "type": "string",
+      "description": "Task title."
+    },
+    "deliverable": {
+      "type": "string",
+      "description": "Path to the final deliverable artifact (the accepted draft)."
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Paths to all artifacts produced during execution."
+    },
+    "review_history": {
+      "type": "array",
+      "items": { "$ref": "review-result.schema.json" },
+      "minItems": 1,
+      "description": "All Review Results from the review cycle, in chronological order."
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["pending_approval", "approved", "rejected"],
+      "description": "pending_approval when presented to human. Set by human."
+    },
+    "approved_by": {
+      "type": ["string", "null"],
+      "description": "Set when human approves."
+    },
+    "approval_timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Set when human approves. ISO 8601."
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata",
+      "description": "Execution metadata."
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "created_at",
+        "completed_at",
+        "total_stages_executed",
+        "total_revisions",
+        "escalation_count"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the task was created."
+        },
+        "completed_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "When the task reached Close. Null if not yet complete."
+        },
+        "total_stages_executed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of stages executed including retries and revision loops."
+        },
+        "total_revisions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of revision cycles."
+        },
+        "escalation_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of escalations during execution."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

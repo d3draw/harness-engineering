@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness-engineering/schemas/review-result.schema.json",
+  "title": "Review Result",
+  "description": "Structured output produced by the Reviewer agent. A judgment record, not freeform commentary.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "reviewer_agent",
+    "stage",
+    "verdict",
+    "findings",
+    "re_review_required",
+    "timestamp"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "Task being reviewed."
+    },
+    "reviewer_agent": {
+      "type": "string",
+      "const": "Reviewer",
+      "description": "Always Reviewer."
+    },
+    "stage": {
+      "type": "string",
+      "const": "Review",
+      "description": "Always Review."
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["accepted", "revision_required"],
+      "description": "Review verdict. Reviewer does not use 'rejected' — escalation uses current_status: escalated."
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" },
+      "description": "Structured evaluation results. Even accepted reviews should record at least one finding."
+    },
+    "revision_instructions": {
+      "type": ["string", "null"],
+      "description": "Specific, actionable instructions for the Writer. Required if verdict is revision_required. Null if accepted."
+    },
+    "re_review_required": {
+      "type": "boolean",
+      "description": "Whether the revision must go through Review again."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the review was completed. ISO 8601."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "verdict": { "const": "revision_required" } }
+      },
+      "then": {
+        "required": ["revision_instructions"],
+        "properties": {
+          "revision_instructions": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["category", "severity", "description", "recommendation"],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "completeness",
+            "accuracy",
+            "clarity",
+            "structure",
+            "constraint_compliance",
+            "scope_alignment"
+          ],
+          "description": "What dimension this finding evaluates."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["blocker", "major", "minor"],
+          "description": "How critical this finding is."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the issue is. Must be specific, not vague."
+        },
+        "recommendation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What should change. Must be actionable."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
