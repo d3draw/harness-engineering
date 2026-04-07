@@ -1,0 +1,37 @@
+{
+  "task_id": "task_R91BCTYJBW5NTVZH93DXYFF67N",
+  "scenario_type": "proposal-draft",
+  "title": "10월 해커톤 준비 및 AI 교육 시행 제안서",
+  "deliverable": "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_draft-writing_draft_v2.md",
+  "artifacts": [
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_decomposition_scope_v1.json",
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_research-planning_plan_v1.json",
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_research-execution_findings_v1.json",
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_draft-writing_draft_v1.md",
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_draft-writing_draft_v2.md",
+    "state/reviews/task_R91BCTYJBW5NTVZH93DXYFF67N_review_v1.json",
+    "state/reviews/task_R91BCTYJBW5NTVZH93DXYFF67N_review_v2.json"
+  ],
+  "review_history": [
+    {
+      "verdict": "revision_required",
+      "key_findings": "예산 추정 누락(blocker), 심사-연계 불일치(major), 일정 표기 오류(minor), 용어 누락(minor)",
+      "timestamp": "2026-04-07T11:15:00Z"
+    },
+    {
+      "verdict": "accepted",
+      "key_findings": "4건 revision 모두 반영 확인. minor 2건 메모.",
+      "timestamp": "2026-04-07T12:00:00Z"
+    }
+  ],
+  "approval_status": "approved",
+  "approved_by": "Human",
+  "approval_timestamp": "2026-04-07T12:30:00Z",
+  "metadata": {
+    "created_at": "2026-04-07T09:00:00Z",
+    "completed_at": "2026-04-07T12:35:00Z",
+    "total_stages_executed": 11,
+    "total_revisions": 1,
+    "escalation_count": 0
+  }
+}

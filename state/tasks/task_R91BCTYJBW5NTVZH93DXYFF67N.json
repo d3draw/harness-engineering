@@ -1,0 +1,94 @@
+{
+  "task_id": "task_R91BCTYJBW5NTVZH93DXYFF67N",
+  "scenario_type": "proposal-draft",
+  "title": "10월 해커톤 준비 및 AI 교육 시행 제안서",
+  "user_goal": "10월 해커톤 준비 및 AI 사용 능력 향상을 위한 교육 및 10월 해커톤 시행",
+  "deliverable_type": "proposal",
+  "scope": "10월 해커톤의 기획, 준비, 시행을 위한 종합 제안서. 3개 축: (1) AI 활용 역량 향상 교육 프로그램 설계, (2) 해커톤 이벤트 기획, (3) 교육-해커톤 연계 구조.",
+  "out_of_scope": "AI 도구 자체 기술적 구현. 해커톤 이후 장기 운영. 예산 확보/재무 승인. 인사/채용. 특정 벤더 계약.",
+  "constraints": [
+    "실행 가능한 액션 플랜 포함",
+    "10월 시행 기준 역산 준비 일정",
+    "대상: 개발자 + 비개발자 혼합",
+    "분량: 3000-5000 단어",
+    "언어: 한국어"
+  ],
+  "priority": "high",
+  "current_stage": "Close",
+  "current_status": "closed",
+  "assigned_agent": "Executor",
+  "retry_count": 0,
+  "latest_artifact": "state/final-packages/task_R91BCTYJBW5NTVZH93DXYFF67N_final.json",
+  "handoff_history": [
+    {
+      "from_agent": "PM", "to_agent": "Research",
+      "stage_from": "Decomposition", "stage_to": "Research Planning",
+      "summary": "스코프 정의 완료. 3축 구조 설정.",
+      "timestamp": "2026-04-07T09:00:00Z"
+    },
+    {
+      "from_agent": "Research", "to_agent": "Research",
+      "stage_from": "Research Planning", "stage_to": "Research Execution",
+      "summary": "리서치 플랜 수립 완료. 5개 질문, 3축 커버.",
+      "timestamp": "2026-04-07T09:20:00Z"
+    },
+    {
+      "from_agent": "Research", "to_agent": "Writer",
+      "stage_from": "Research Execution", "stage_to": "Draft Writing",
+      "summary": "5개 질문 리서치 완료. confidence: high.",
+      "timestamp": "2026-04-07T09:45:00Z"
+    },
+    {
+      "from_agent": "Writer", "to_agent": "Reviewer",
+      "stage_from": "Draft Writing", "stage_to": "Review",
+      "summary": "제안서 v1 작성 완료. 8개 섹션, 약 3800단어.",
+      "timestamp": "2026-04-07T10:30:00Z"
+    },
+    {
+      "from_agent": "Reviewer", "to_agent": "Writer",
+      "stage_from": "Review", "stage_to": "Revision",
+      "summary": "revision_required. blocker 1, major 1, minor 2.",
+      "timestamp": "2026-04-07T11:15:00Z"
+    },
+    {
+      "from_agent": "Writer", "to_agent": "Reviewer",
+      "stage_from": "Revision", "stage_to": "Review",
+      "summary": "4건 revision 적용 완료. v2 생성.",
+      "timestamp": "2026-04-07T11:45:00Z"
+    },
+    {
+      "from_agent": "Reviewer", "to_agent": "Executor",
+      "stage_from": "Review", "stage_to": "Finalization",
+      "summary": "accepted. 4건 모두 반영 확인.",
+      "timestamp": "2026-04-07T12:00:00Z"
+    },
+    {
+      "from_agent": "Executor", "to_agent": "Human",
+      "stage_from": "Finalization", "stage_to": "Human Approval",
+      "summary": "Final Package 조립 완료. 7개 아티팩트.",
+      "timestamp": "2026-04-07T12:15:00Z"
+    },
+    {
+      "from_agent": "Executor", "to_agent": "Executor",
+      "stage_from": "Human Approval", "stage_to": "Close",
+      "summary": "Human approved.",
+      "timestamp": "2026-04-07T12:30:00Z"
+    }
+  ],
+  "review_status": "accepted",
+  "approval_status": "approved",
+  "open_questions": [],
+  "risks": [],
+  "next_action": null,
+  "next_owner": "Executor",
+  "completion_criteria": [
+    "AI 교육 커리큘럼이 대상별로 구분되어 제시됨",
+    "교육 일정이 주 단위로 명시됨",
+    "해커톤 주제 선정 기준과 예시 주제 포함",
+    "해커톤 형식이 구체적으로 정의됨",
+    "교육 → 해커톤 연계 구조 명시",
+    "10월 기준 역산 타임라인 포함",
+    "필요 리소스 목록화",
+    "성공 지표(KPI) 정의"
+  ]
+}

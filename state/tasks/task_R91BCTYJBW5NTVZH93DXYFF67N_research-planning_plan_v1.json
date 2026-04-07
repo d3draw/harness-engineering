@@ -1,0 +1,48 @@
+{
+  "task_id": "task_R91BCTYJBW5NTVZH93DXYFF67N",
+  "research_questions": [
+    {
+      "id": "RQ1",
+      "question": "기업 내 AI 활용 역량 교육 프로그램은 어떻게 설계하는가? 대상별(개발자/비개발자) 커리큘럼 차별화 사례는?",
+      "scope_area": "AI 교육 프로그램 설계",
+      "source_types": ["기업 교육 사례 보고서", "AI 교육 플랫폼 커리큘럼", "HR/L&D 전문 자료"],
+      "min_sources": 3,
+      "priority": "high"
+    },
+    {
+      "id": "RQ2",
+      "question": "사내 해커톤의 효과적인 운영 형식은? 주제 선정, 팀 구성, 심사 기준, 기간 설정의 베스트 프랙티스는?",
+      "scope_area": "해커톤 이벤트 기획",
+      "source_types": ["사내 해커톤 운영 가이드", "테크 기업 해커톤 사례", "이벤트 운영 프레임워크"],
+      "min_sources": 3,
+      "priority": "high"
+    },
+    {
+      "id": "RQ3",
+      "question": "교육 프로그램과 해커톤을 연계하여 학습 성과를 실전에 적용하게 하는 모델이나 프레임워크가 있는가?",
+      "scope_area": "교육-해커톤 연계 구조",
+      "source_types": ["학습 전이 이론", "기업 혁신 프로그램 사례", "교육-실습 연계 모델"],
+      "min_sources": 2,
+      "priority": "high"
+    },
+    {
+      "id": "RQ4",
+      "question": "AI 교육 및 해커톤에 적합한 도구/플랫폼은 무엇인가? (LLM API, no-code AI 도구, 협업 플랫폼 등)",
+      "scope_area": "AI 교육 프로그램 설계 / 해커톤 기획",
+      "source_types": ["AI 도구 비교 자료", "해커톤 플랫폼 리뷰"],
+      "min_sources": 2,
+      "priority": "medium"
+    },
+    {
+      "id": "RQ5",
+      "question": "해커톤 성공 지표(KPI)로 무엇을 사용하는가? 참여율, 완성도, 비즈니스 임팩트 측정 방법은?",
+      "scope_area": "해커톤 기획 / 성공 지표",
+      "source_types": ["해커톤 ROI 분석 자료", "이벤트 평가 프레임워크"],
+      "min_sources": 2,
+      "priority": "medium"
+    }
+  ],
+  "evaluation_criteria": "실증적 사례 기반, 실행 가능성 높은 구체적 프레임워크 우선, 최근 3년 이내 자료 선호, 한국 기업 사례 있으면 우선 참조",
+  "constraints": ["교육과 해커톤을 별개가 아닌 연계된 프로그램으로 접근", "비개발자도 참여 가능한 구조 필수"],
+  "estimated_effort": "중간 — AI 교육/해커톤 모두 사례가 풍부한 도메인"
+}

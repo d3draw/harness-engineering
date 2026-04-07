@@ -1,0 +1,35 @@
+{
+  "task_id": "task_R91BCTYJBW5NTVZH93DXYFF67N",
+  "reviewer_agent": "Reviewer",
+  "stage": "Review",
+  "verdict": "revision_required",
+  "findings": [
+    {
+      "category": "completeness",
+      "severity": "blocker",
+      "description": "completion_criteria '예산 범위 또는 비용 추정'이 누락됨. 리소스 목록(섹션 6)에 인력/도구/장소는 있으나, 예산 규모 추정이나 비용 범주가 전혀 없음. 실행 가능한 제안서로서 의사결정자가 승인하려면 최소한의 비용 프레임워크 필요.",
+      "recommendation": "섹션 6에 '6.4 예산 추정' 하위 섹션 추가. 교육 비용(강사비, 플랫폼 라이선스), 해커톤 비용(장소, 식음료, 시상), 도구 비용을 범주별로 추정하라. 정확한 금액이 아니라 범주와 규모감이면 충분."
+    },
+    {
+      "category": "scope_alignment",
+      "severity": "major",
+      "description": "교육-해커톤 연계(섹션 4)에서 '해커톤에서 교육 중 배운 도구/기법 사용 의무화'를 언급했으나, 이것이 심사 기준(섹션 3.3)에 반영되지 않음. 연계 구조가 실제 평가 체계와 분리되어 있으면 실효성 떨어짐.",
+      "recommendation": "심사 기준에 '교육 연계 활용도' 항목을 추가하거나, 기존 '혁신성' 항목 설명에 '교육에서 습득한 AI 기법의 활용도 포함'을 명시하라."
+    },
+    {
+      "category": "clarity",
+      "severity": "minor",
+      "description": "섹션 2.3 교육 일정에서 Tier 2가 7월 W1-W4(4주)로 표시되어 있으나, 커리큘럼은 5주 과정(섹션 2.2). 8월 W1에 미니챌린지가 있으므로 실제로는 7월 W1 ~ 8월 W1 (5주)이어야 함.",
+      "recommendation": "교육 일정 표기를 '7월 W1 ~ 8월 W1: Tier 2 비개발자 과정 (5주)'로 수정."
+    },
+    {
+      "category": "completeness",
+      "severity": "minor",
+      "description": "부록 용어 정리에 'Kirkpatrick 모델'이 빠져 있음. 본문 섹션 4에서 사용되는 핵심 개념임.",
+      "recommendation": "부록에 'Kirkpatrick 모델 — 교육 효과를 4단계(반응/학습/행동/결과)로 평가하는 프레임워크' 추가."
+    }
+  ],
+  "revision_instructions": "1. 섹션 6에 '6.4 예산 추정' 추가: 교육/해커톤/도구 비용 범주별 규모 추정. 2. 섹션 3.3 심사 기준에 교육 연계 활용도 반영. 3. 섹션 2.3 일정 표기 수정 (Tier 2: 7월 W1 ~ 8월 W1). 4. 부록에 Kirkpatrick 모델 용어 추가.",
+  "re_review_required": true,
+  "timestamp": "2026-04-07T11:15:00Z"
+}

@@ -1,0 +1,17 @@
+{
+  "from_agent": "Writer",
+  "to_agent": "Reviewer",
+  "task_id": "task_R91BCTYJBW5NTVZH93DXYFF67N",
+  "stage_from": "Draft Writing",
+  "stage_to": "Review",
+  "summary": "제안서 v1 작성 완료. 8개 섹션: 개요, AI 교육 프로그램(3계층 커리큘럼), 해커톤 기획(주제/형식/심사), 교육-해커톤 연계, 타임라인, 리소스, KPI, 리스크. 한국어, 약 3800단어.",
+  "artifacts_produced": [
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_draft-writing_draft_v1.md"
+  ],
+  "open_questions": [],
+  "risks": [],
+  "action_required": "제안서 v1을 8개 completion_criteria 및 constraints에 대해 리뷰하라. 구조적 완전성, 리서치 반영도, 실행 가능성을 ���가하라.",
+  "success_condition": "Review Result가 8개 criteria 각각에 대해 커버 여부를 판단하고, 구체적 finding과 verdict를 제시함.",
+  "escalation_note": null,
+  "timestamp": "2026-04-07T10:30:00Z"
+}

@@ -1,0 +1,18 @@
+{
+  "from_agent": "Research",
+  "to_agent": "Writer",
+  "task_id": "task_R91BCTYJBW5NTVZH93DXYFF67N",
+  "stage_from": "Research Execution",
+  "stage_to": "Draft Writing",
+  "summary": "5개 리서치 질문에 대한 조사 완료. AI 교육 3계층 모델(리더/비개발/개발), 해커톤 운영 5요소(주제/형식/팀/심사/일정), 교육-해커톤 연계 모델(Kirkpatrick L3 기반), 도구 목록, KPI 3계층 프레임워크 도출. 전체 confidence: high.",
+  "artifacts_produced": [
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_research-planning_plan_v1.json",
+    "state/tasks/task_R91BCTYJBW5NTVZH93DXYFF67N_research-execution_findings_v1.json"
+  ],
+  "open_questions": [],
+  "risks": ["도구 목록 빠른 변화 — 카테고리 중심 제시 권장"],
+  "action_required": "리서치 결과를 기반으로 제안서를 작성하라. 3축 구조(교육/해커톤/연계)를 유지하고, 8개 completion_criteria를 모두 충족하는 한국어 제안서(3000-5000 단어)를 생성하라.",
+  "success_condition": "제안서가 8개 completion_criteria를 모두 커버하고, 리서치 결과가 반영되며, 실행 가능한 타임라인과 리소스 목록이 포함됨.",
+  "escalation_note": null,
+  "timestamp": "2026-04-07T09:45:00Z"
+}
